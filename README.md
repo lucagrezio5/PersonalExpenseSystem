@@ -1,6 +1,6 @@
 # PersonalExpenseSystem
 
-Sistema di gestione delle spese personali e del budget, a console, scritto in **C++** con database **SQLite**.
+Sistema di gestione delle spese personali e del budget, scritto in **C++** con database **SQLite**.
 
 Permette di:
 
@@ -9,7 +9,7 @@ Permette di:
 - definire un budget mensile per categoria
 - visualizzare report (totale per categoria, spese vs budget, elenco spese per data)
 
-## Struttura del repository
+Struttura del repository
 
 ```
 PersonalExpenseSystem/
@@ -22,33 +22,32 @@ PersonalExpenseSystem/
 └── README.md
 ```
 
-## Requisiti
+Requisiti
 
-- Un compilatore C++ (**g++ / MinGW**, versione 4.9 o successiva)
+- Un compilatore C++ (**g++ / MinGW**, versione 4.9 o successiva) oppure l'IDE Dev-C++ che lo include
 - La libreria **SQLite 3** (qualsiasi versione recente; il programma è stato provato con la 3.35.5)
 - Librerie standard C++ utilizzate: `iostream`, `iomanip`, `fstream`, `sstream`, `string`, `cstdlib`
 
 Il programma è stato sviluppato e provato con **Dev-C++ 5.11 (TDM-GCC 4.9.2, 64 bit)** su Windows, con SQLite **3.35.5**.
 
-## Come compilare ed eseguire
+Come compilare ed eseguire
 
-### Passo 1: procurarsi SQLite
+### procurarsi SQLite
 
 **Opzione A, consigliata (Windows e qualsiasi sistema): file sorgente di SQLite**
 
 1. Scaricare l'archivio: <https://www.sqlite.org/2021/sqlite-amalgamation-3350500.zip>
 2. Estrarre l'archivio e copiare i due file `sqlite3.c` e `sqlite3.h` nella cartella `src/`, accanto a `main.cpp`.
 
-**Opzione B (Linux / macOS): libreria di sistema**
+**Opzione B (macOS): libreria di sistema
 
-- Debian / Ubuntu: `sudo apt install libsqlite3-dev`
 - macOS (Homebrew): `brew install sqlite`
 
-### Passo 2: compilare
+### compilare
 
 Aprire un terminale **nella cartella `src/`** ed eseguire.
 
-**Con l'opzione A** (si compila prima SQLite come C, poi il programma):
+**Con windows** (si compila prima SQLite come C, poi il programma):
 
 ```
 gcc -c sqlite3.c -o sqlite3.o
@@ -61,13 +60,7 @@ Su Linux / macOS aggiungere `-lpthread -ldl` alla seconda riga:
 g++ main.cpp sqlite3.o -o PersonalExpenseSystem -lpthread -ldl
 ```
 
-**Con l'opzione B:**
-
-```
-g++ main.cpp -o PersonalExpenseSystem -lsqlite3
-```
-
-### Passo 3: avviare
+### avviare
 
 Sempre dalla cartella `src/`:
 
